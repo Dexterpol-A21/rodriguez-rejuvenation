@@ -1,0 +1,147 @@
+---
+import ShinyText from "./ShinyText.astro";
+
+interface Props {
+    treatment?: "ThermiVa" | "ChinLipo";
+}
+
+const { treatment = "ThermiVa" } = Astro.props;
+
+const content =
+    treatment === "ThermiVa"
+        ? {
+              subtitle:
+                  "Discover if this gentle, non-surgical treatment matches your needs.",
+              items: [
+                  {
+                      title: "Laxity",
+                      desc: "Reduced firmness or looseness?",
+                      icon: "air",
+                      color: "red",
+                  },
+                  {
+                      title: "Leaks",
+                      desc: "When laughing or exercising?",
+                      icon: "water_drop",
+                      color: "blue",
+                  },
+                  {
+                      title: "Dryness",
+                      desc: "Discomfort or internal dryness?",
+                      icon: "opacity",
+                      color: "amber",
+                  },
+                  {
+                      title: "Sensation",
+                      desc: "Decreased sensitivity?",
+                      icon: "touch_app",
+                      color: "purple",
+                  },
+              ],
+          }
+        : {
+              subtitle:
+                  "If you identified with these, Mini Lipo can define your profile in one hour.",
+              items: [
+                  {
+                      title: 'The "Bad Angle"',
+                      desc: "Do you hate side-profile photos or hide behind filters?",
+                      icon: "photo_camera",
+                      color: "red",
+                  },
+                  {
+                      title: "Stubborn Genetics",
+                      desc: "You exercise and eat right, but that pocket of fat won't budge?",
+                      icon: "fingerprint",
+                      color: "blue",
+                  },
+                  {
+                      title: "Turkey Neck",
+                      desc: "Noticing loose skin or a lack of definition in your neck?",
+                      icon: "waves",
+                      color: "amber",
+                  },
+                  {
+                      title: "Looking Tired",
+                      desc: "Does a heavy jawline make you look older or heavier?",
+                      icon: "schedule",
+                      color: "purple",
+                  },
+              ],
+          };
+
+// Helper for dynamic colors
+const getColorClasses = (color: string) => {
+    const map: Record<string, string> = {
+        red: "bg-red-50 text-red-500",
+        blue: "bg-blue-50 text-blue-500",
+        amber: "bg-amber-50 text-amber-500",
+        purple: "bg-purple-50 text-purple-500",
+    };
+    return map[color] || map.red;
+};
+---
+
+<section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-3xl md:text-5xl text-slate-900 mb-4">
+                {
+                    treatment === "ThermiVa" ? (
+                        <>
+                            Is{" "}
+                            <ShinyText class="text-primary">ThermiVa</ShinyText>{" "}
+                            right for you?
+                        </>
+                    ) : (
+                        <>
+                            Is the{" "}
+                            <ShinyText class="text-primary">
+                                "Double Chin"
+                            </ShinyText>{" "}
+                            holding you back?
+                        </>
+                    )
+                }
+            </h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+                {content.subtitle}
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+            {
+                content.items.map((item) => (
+                    <div class="group bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center text-center cursor-pointer transition-all duration-300 hover:border-primary hover:shadow-md relative">
+                        <div
+                            class={`w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 ${getColorClasses(item.color)}`}
+                        >
+                            <span class="material-icons-outlined text-3xl">
+                                {item.icon}
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 mb-2">
+                            {item.title}
+                        </h3>
+                        <p class="text-sm text-slate-500">{item.desc}</p>
+                    </div>
+                ))
+            }
+        </div>
+
+        <div class="mt-12 text-center text-lg font-medium text-primary">
+            <p class="mb-6">
+                If you identified with any of these, ThermiVa can help.
+            </p>
+            <a
+                href={`/consultation${treatment === "ChinLipo" ? "?treatment=ChinLipo" : ""}`}
+                class="bg-primary text-white px-8 py-4 rounded-full font-bold hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/30 inline-flex items-center gap-2"
+            >
+                Book Your Free Consultation
+                <span class="material-icons-outlined text-sm"
+                    >arrow_forward</span
+                >
+            </a>
+        </div>
+    </div>
+</section>

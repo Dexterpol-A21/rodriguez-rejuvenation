@@ -1,0 +1,43 @@
+---
+interface Props {
+    class?: string;
+    speed?: number; // Animation duration in seconds
+}
+
+const { class: className = "", speed = 3 } = Astro.props;
+---
+
+<span
+    class:list={["shiny-text", className]}
+    style={`animation-duration: ${speed}s;`}
+>
+    <slot />
+</span>
+
+<style>
+    .shiny-text {
+        background: linear-gradient(
+            120deg,
+            currentColor 40%,
+            color-mix(in srgb, currentColor, white 40%) 50%,
+            currentColor 60%
+        );
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation-name: shine;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        display: inline; /* Ensures text wraps correctly */
+    }
+
+    @keyframes shine {
+        0% {
+            background-position: 100% 0;
+        }
+        100% {
+            background-position: -100% 0;
+        }
+    }
+</style>

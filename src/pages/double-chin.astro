@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import IdentificationSection from "../components/IdentificationSection.astro";
+import WhatIsChinLipo from "../components/WhatIsChinLipo.astro";
+import TestimonialsSection from "../components/TestimonialsSection.astro";
+import AboutDrRodriguez from "../components/AboutDrRodriguez.astro";
+import FAQ from "../components/FAQ.astro";
+
+import Footer from "../components/Footer.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+---
+
+<Layout 
+    title="Double Chin Removal Houston | Chin Liposuction | Facial Contouring"
+    description="Achieve a defined jawline with Chin Lipo in Houston. Safe, effective double chin removal procedure by Dr. Rodriguez. Transform your profile with minimal downtime."
+    keywords="Chin Lipo Houston, Double Chin Removal, Submental Liposuction, Jawline Contouring, Facial Contouring, Dr. Rodriguez, neck lipo, jawline definition"
+>
+    <Header treatment="ChinLipo" />
+    <main>
+        <Hero treatment="ChinLipo" />
+
+        <ScrollReveal animation="fade-up" duration="1s">
+            <IdentificationSection treatment="ChinLipo" />
+        </ScrollReveal>
+
+        <ScrollReveal animation="fade-up" duration="1s">
+            <WhatIsChinLipo />
+        </ScrollReveal>
+
+        <ScrollReveal animation="fade-up" duration="1s">
+            <TestimonialsSection treatment="ChinLipo" />
+        </ScrollReveal>
+
+        <ScrollReveal animation="fade-up" duration="1s" delay="0.1s">
+            <AboutDrRodriguez specialty="ChinLipo" />
+        </ScrollReveal>
+
+        <ScrollReveal animation="fade-up" duration="1s">
+            <FAQ treatment="ChinLipo" />
+        </ScrollReveal>
+    </main>
+    <Footer treatment="ChinLipo" />
+</Layout>

@@ -1,0 +1,527 @@
+---
+import ShinyText from "./ShinyText.astro";
+
+interface Props {
+    treatment?: "ThermiVa" | "ChinLipo";
+}
+
+const { treatment = "ThermiVa" } = Astro.props;
+
+const thermivaContent = {
+    title: "What brings you here today?",
+    desc: "Select your primary concern to get started.",
+    symptoms: [
+        { label: "Laxity", sub: "Reduced firmness", icon: "air", id: "Laxity" },
+        {
+            label: "Leaks",
+            sub: "During activity",
+            icon: "water_drop",
+            id: "Leaks",
+        },
+        {
+            label: "Dryness",
+            sub: "Internal discomfort",
+            icon: "opacity",
+            id: "Dryness",
+        },
+        {
+            label: "Sensation",
+            sub: "Decreased feeling",
+            icon: "touch_app",
+            id: "Sensation",
+        },
+    ],
+    matchText: "ThermiVa",
+};
+
+const chinLipoContent = {
+    title: "What concern matches yours?",
+    desc: "Select the area you'd like to improve.",
+    symptoms: [
+        {
+            label: 'The "Bad Angle"',
+            sub: "Hiding side profile?",
+            icon: "photo_camera",
+            id: "Bad Angle",
+        },
+        {
+            label: "Stubborn Genetics",
+            sub: "Diet/exercise resistant?",
+            icon: "fingerprint",
+            id: "Stubborn Genetics",
+        },
+        {
+            label: "Turkey Neck",
+            sub: "Loose skin/definition?",
+            icon: "waves",
+            id: "Turkey Neck",
+        },
+        {
+            label: "Looking Tired",
+            sub: "Heavy jawline?",
+            icon: "schedule",
+            id: "Looking Tired",
+        },
+    ],
+    matchText: "Mini Lipo",
+};
+---
+
+<div
+    class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden relative"
+>
+    <!-- Progress Bar -->
+    <div class="bg-slate-100 h-2 w-full">
+        <div
+            id="progress-bar"
+            class="bg-primary h-full w-[33%] transition-all duration-500 ease-out"
+        >
+        </div>
+    </div>
+
+    <div class="p-8 md:p-12">
+        <!-- Step 1: Identification (Clicks Only) -->
+        <div id="step-1" class="step-content space-y-6">
+            <!-- ThermiVa Header -->
+            <div id="thermiva-step1-header" class="text-center space-y-2">
+                <span
+                    class="text-xs font-bold text-slate-400 uppercase tracking-widest"
+                    >Step 1 of 3</span
+                >
+                <h2 class="font-display text-2xl md:text-3xl text-slate-900">
+                    {thermivaContent.title}
+                </h2>
+                <p class="text-slate-500">{thermivaContent.desc}</p>
+            </div>
+
+            <!-- Chin Lipo Header (Hidden by default) -->
+            <div
+                id="chinlipo-step1-header"
+                class="text-center space-y-2 hidden"
+            >
+                <span
+                    class="text-xs font-bold text-slate-400 uppercase tracking-widest"
+                    >Step 1 of 3</span
+                >
+                <h2 class="font-display text-2xl md:text-3xl text-slate-900">
+                    {chinLipoContent.title}
+                </h2>
+                <p class="text-slate-500">{chinLipoContent.desc}</p>
+            </div>
+
+            <!-- ThermiVa Symptoms -->
+            <div id="thermiva-symptoms" class="grid grid-cols-2 gap-4">
+                {
+                    thermivaContent.symptoms.map((symptom) => (
+                        <button
+                            type="button"
+                            class="symptom-btn group p-4 border border-slate-200 rounded-xl hover:border-primary hover:bg-primary/5 transition-all text-left focus:outline-none focus:ring-2 focus:ring-primary/50"
+                            data-symptom={symptom.id}
+                        >
+                            <span class="material-icons-outlined text-3xl text-slate-400 group-hover:text-primary mb-2 transition-colors">
+                                {symptom.icon}
+                            </span>
+                            <h3 class="font-bold text-slate-800">
+                                {symptom.label}
+                            </h3>
+                            <p class="text-xs text-slate-500">{symptom.sub}</p>
+                        </button>
+                    ))
+                }
+            </div>
+
+            <!-- Chin Lipo Symptoms (Hidden by default) -->
+            <div id="chinlipo-symptoms" class="grid grid-cols-2 gap-4 hidden">
+                {
+                    chinLipoContent.symptoms.map((symptom) => (
+                        <button
+                            type="button"
+                            class="symptom-btn group p-4 border border-slate-200 rounded-xl hover:border-primary hover:bg-primary/5 transition-all text-left focus:outline-none focus:ring-2 focus:ring-primary/50"
+                            data-symptom={symptom.id}
+                        >
+                            <span class="material-icons-outlined text-3xl text-slate-400 group-hover:text-primary mb-2 transition-colors">
+                                {symptom.icon}
+                            </span>
+                            <h3 class="font-bold text-slate-800">
+                                {symptom.label}
+                            </h3>
+                            <p class="text-xs text-slate-500">{symptom.sub}</p>
+                        </button>
+                    ))
+                }
+            </div>
+        </div>
+
+        <!-- Step 2: Context & Name (Mixed) -->
+        <div id="step-2" class="step-content hidden space-y-6">
+            <div class="text-center space-y-2">
+                <span
+                    class="text-xs font-bold text-slate-400 uppercase tracking-widest"
+                    >Personalizing your Plan</span
+                >
+                <h2 class="font-display text-2xl md:text-3xl text-slate-900">
+                    How long have you noticed this?
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="grid grid-cols-3 gap-3">
+                    <button
+                        type="button"
+                        class="duration-btn py-3 px-2 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:border-primary hover:text-primary focus:outline-none focus:bg-primary/5"
+                        data-duration="Recently">Recently</button
+                    >
+                    <button
+                        type="button"
+                        class="duration-btn py-3 px-2 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:border-primary hover:text-primary focus:outline-none focus:bg-primary/5"
+                        data-duration="A few months">Months</button
+                    >
+                    <button
+                        type="button"
+                        class="duration-btn py-3 px-2 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:border-primary hover:text-primary focus:outline-none focus:bg-primary/5"
+                        data-duration="Years">Years</button
+                    >
+                </div>
+
+                <div class="!mt-8 space-y-2">
+                    <label class="block text-sm font-bold text-slate-700"
+                        >What is your full name?</label
+                    >
+                    <input
+                        type="text"
+                        id="full-name"
+                        class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 outline-none transition-all"
+                        placeholder="Jane Doe"
+                    />
+                </div>
+
+                <button
+                    type="button"
+                    id="next-to-3"
+                    class="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg hover:bg-slate-800 transition-all opacity-50 cursor-not-allowed"
+                    disabled
+                >
+                    Continue
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Contact & Submit -->
+        <div id="step-3" class="step-content hidden space-y-6">
+            <div class="text-center space-y-2">
+                <span
+                    class="text-xs font-bold text-slate-400 uppercase tracking-widest"
+                    >Final Step</span
+                >
+                <h2 class="font-display text-2xl md:text-3xl text-slate-900">
+                    Great news, <ShinyText class="text-primary"
+                        ><span id="display-name"></span></ShinyText
+                    >.
+                </h2>
+                <p class="text-slate-500">
+                    <span id="match-text" class="font-bold">ThermiVa</span> is an
+                    excellent match. We just need a few details to send your plan.
+                </p>
+            </div>
+
+            <!-- VIP Rewards Card (Ethical Bribe) -->
+            <div
+                class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 rounded-2xl p-6 relative overflow-hidden group"
+            >
+                <div
+                    class="absolute top-0 right-0 bg-gradient-to-l from-amber-200 to-transparent w-24 h-24 opacity-20 rounded-bl-full -mr-10 -mt-10"
+                >
+                </div>
+                <div
+                    class="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-4"
+                >
+                    <div
+                        class="bg-white p-3 rounded-full text-amber-500 shadow-sm shrink-0"
+                    >
+                        <span class="material-icons-outlined text-2xl"
+                            >card_giftcard</span
+                        >
+                    </div>
+                    <div>
+                        <h4
+                            class="font-bold text-slate-900 text-sm uppercase tracking-wide mb-1"
+                        >
+                            New Patient Exclusive
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-600 mb-3">
+                            Book your consultation today and automatically join
+                            our Rewards Program to receive:
+                        </p>
+                        <ul
+                            class="flex flex-col gap-2 text-xs font-semibold text-slate-700"
+                        >
+                            <li class="flex items-center gap-1">
+                                <span
+                                    class="material-icons-outlined text-sm text-amber-500"
+                                    >check</span
+                                > Instant Welcome Gift
+                            </li>
+                            <li class="flex items-center gap-1">
+                                <span
+                                    class="material-icons-outlined text-sm text-amber-500"
+                                    >cake</span
+                                > Birthday Surprises
+                            </li>
+                            <li class="flex items-center gap-1">
+                                <span
+                                    class="material-icons-outlined text-sm text-amber-500"
+                                    >diamond</span
+                                > Points on every visit
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <form id="wizard-form" class="space-y-4">
+                <input type="hidden" name="symptom" id="hidden-symptom" />
+                <input type="hidden" name="duration" id="hidden-duration" />
+                <input type="hidden" name="full_name" id="hidden-full-name" />
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label
+                            class="text-xs font-bold text-slate-500 uppercase"
+                            >Phone Number</label
+                        >
+                        <input
+                            type="tel"
+                            name="phone"
+                            required
+                            class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 outline-none transition-all"
+                            placeholder="(555) 123-4567"
+                        />
+                    </div>
+                    <div class="space-y-1">
+                        <label
+                            class="text-xs font-bold text-slate-500 uppercase"
+                            >Email Address</label
+                        >
+                        <input
+                            type="email"
+                            name="email"
+                            required
+                            class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 outline-none transition-all"
+                            placeholder="jane@example.com"
+                        />
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-primary text-white font-bold py-4 rounded-xl shadow-xl shadow-primary/30 hover:bg-primary/90 transition-all mt-4 transform hover:-translate-y-1"
+                >
+                    Get My Free Consultation
+                </button>
+
+                <p class="text-[10px] text-center text-slate-400 leading-tight">
+                    By submitting, I agree to receive automated marketing
+                    calls/texts from Rodriguez Rejuvenation. Msg & data rates
+                    may apply. Reply STOP to opt-out.
+                </p>
+            </form>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-screen" class="hidden text-center py-12 space-y-6">
+            <div
+                class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+                <span class="material-icons-outlined text-4xl"
+                    >check_circle</span
+                >
+            </div>
+            <h2 class="font-display text-3xl md:text-4xl text-slate-900">
+                Application Received!
+            </h2>
+            <div
+                class="bg-amber-50 border border-amber-100 rounded-2xl p-6 max-w-sm mx-auto"
+            >
+                <p class="text-lg text-slate-700 font-medium mb-2">
+                    Congratulations!
+                </p>
+                <p class="text-slate-600">
+                    You're pre-registered for your rewards. Mention this at your first appointment.
+                </p>
+            </div>
+            <p class="text-slate-500">
+                We will be in touch shortly to confirm your details.
+            </p>
+            <a
+                href="/"
+                class="inline-block text-primary font-bold hover:underline"
+                >Back to Home</a
+            >
+        </div>
+    </div>
+</div>
+
+<script>
+    // URL Logic for Dynamic Content
+    const urlParams = new URLSearchParams(window.location.search);
+    const treatmentParam = urlParams.get("treatment");
+
+    if (treatmentParam === "ChinLipo") {
+        document
+            .getElementById("thermiva-step1-header")
+            ?.classList.add("hidden");
+        document.getElementById("thermiva-symptoms")?.classList.add("hidden");
+
+        document
+            .getElementById("chinlipo-step1-header")
+            ?.classList.remove("hidden");
+        document
+            .getElementById("chinlipo-symptoms")
+            ?.classList.remove("hidden");
+
+        const matchText = document.getElementById("match-text");
+        if (matchText) matchText.textContent = "Mini Lipo";
+    }
+
+    // State
+    /** @type {{ symptom: string | null, duration: string | null, fullName: string }} */
+    let state = {
+        symptom: null,
+        duration: null,
+        fullName: "",
+    };
+
+    // DOM Elements
+    const step1 = document.getElementById("step-1");
+    const step2 = document.getElementById("step-2");
+    const step3 = document.getElementById("step-3");
+    const progressBar = document.getElementById("progress-bar");
+    const wizardForm = document.getElementById("wizard-form"); // Scope check
+    const successScreen = document.getElementById("success-screen"); // Scope check
+
+    // Step 1: Symptom Selection
+    const symptomBtns = document.querySelectorAll(".symptom-btn");
+    symptomBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            if (btn instanceof HTMLElement) {
+                state.symptom = btn.dataset.symptom || null;
+                const hiddenSymptom = document.getElementById("hidden-symptom");
+                if (hiddenSymptom instanceof HTMLInputElement) {
+                    hiddenSymptom.value = state.symptom || "";
+                }
+
+                // Advance to Step 2
+                if (step1) step1.classList.add("hidden");
+                if (step2) step2.classList.remove("hidden");
+                if (progressBar) progressBar.style.width = "66%";
+
+                // Visual feedback
+                symptomBtns.forEach((b) =>
+                    b.classList.remove("ring-2", "ring-primary"),
+                );
+                btn.classList.add("ring-2", "ring-primary");
+            }
+        });
+    });
+
+    // Step 2: Duration & Name
+    const durationBtns = document.querySelectorAll(".duration-btn");
+    const fullNameInput = document.getElementById("full-name");
+    const nextTo3Btn = document.getElementById("next-to-3");
+
+    function checkStep2Validity() {
+        if (
+            nextTo3Btn instanceof HTMLButtonElement &&
+            fullNameInput instanceof HTMLInputElement
+        ) {
+            // @ts-ignore
+            if (state.duration && fullNameInput.value.trim().length > 0) {
+                nextTo3Btn.disabled = false;
+                nextTo3Btn.classList.remove("opacity-50", "cursor-not-allowed");
+            } else {
+                nextTo3Btn.disabled = true;
+                nextTo3Btn.classList.add("opacity-50", "cursor-not-allowed");
+            }
+        }
+    }
+
+    durationBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            if (btn instanceof HTMLElement) {
+                state.duration = btn.dataset.duration || null;
+                const hiddenDuration =
+                    document.getElementById("hidden-duration");
+                if (hiddenDuration instanceof HTMLInputElement) {
+                    hiddenDuration.value = state.duration || "";
+                }
+
+                // Visual feedback
+                durationBtns.forEach((b) =>
+                    b.classList.remove(
+                        "bg-primary/10",
+                        "border-primary",
+                        "text-primary",
+                    ),
+                );
+                btn.classList.add(
+                    "bg-primary/10",
+                    "border-primary",
+                    "text-primary",
+                );
+
+                checkStep2Validity();
+            }
+        });
+    });
+
+    if (fullNameInput instanceof HTMLInputElement) {
+        fullNameInput.addEventListener("input", (e) => {
+            const target = e.target;
+            if (target instanceof HTMLInputElement) {
+                state.fullName = target.value;
+                const hiddenFullName =
+                    document.getElementById("hidden-full-name");
+                if (hiddenFullName instanceof HTMLInputElement) {
+                    hiddenFullName.value = target.value;
+                }
+                checkStep2Validity();
+            }
+        });
+    }
+
+    if (nextTo3Btn) {
+        nextTo3Btn.addEventListener("click", () => {
+            const displayName = document.getElementById("display-name");
+            if (displayName)
+                displayName.textContent =
+                    state.fullName.split(" ")[0] || state.fullName;
+
+            if (step2) step2.classList.add("hidden");
+            if (step3) step3.classList.remove("hidden");
+            if (progressBar) progressBar.style.width = "100%";
+        });
+    }
+
+    // Form Submission
+    if (wizardForm) {
+        wizardForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // Here you would typically send data to backend
+            console.log("Form submitted:", {
+                ...state,
+                // @ts-ignore
+                phone: wizardForm.elements["phone"].value,
+                // @ts-ignore
+                email: wizardForm.elements["email"].value,
+            });
+
+            // Show Success
+            if (step3) step3.classList.add("hidden");
+            if (successScreen) successScreen.classList.remove("hidden");
+            // Hide progress bar on success
+            if (progressBar && progressBar.parentElement)
+                progressBar.parentElement.classList.add("hidden");
+        });
+    }
+</script>

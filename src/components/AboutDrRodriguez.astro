@@ -1,0 +1,179 @@
+---
+import SpotlightCard from "./SpotlightCard.astro";
+import ShinyText from "./ShinyText.astro";
+
+interface Props {
+    specialty?: "ThermiVa" | "ChinLipo";
+}
+
+const { specialty = "ThermiVa" } = Astro.props;
+
+const societyCredential =
+    specialty === "ThermiVa"
+        ? {
+              title: "American Society of Laser in Medicine & Surgery",
+              desc: "Certified expertise in energy-based treatments, ensuring safety and optimal results.",
+              icon: "flash_on",
+              // Red/Rose for Laser (Energy)
+              colorCombined: "bg-rose-50 text-rose-600",
+              spotlightColor: "rgba(225, 29, 72, 0.1)", // Rose-600 with opacity
+          }
+        : {
+              title: "American Society of Liposuction Surgery",
+              desc: "Specialized mastery in fat removal and contouring for precise, natural-looking outcomes.",
+              icon: "cut",
+              // Cyan/Blue for Lipo (Sculpting)
+              colorCombined: "bg-cyan-50 text-cyan-600",
+              spotlightColor: "rgba(8, 145, 178, 0.1)", // Cyan-600 with opacity
+          };
+---
+
+<section class="py-20 bg-slate-50 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <!-- Image Side -->
+            <div class="relative order-2 lg:order-1">
+                <div
+                    class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-[3rem] transform rotate-3 scale-105 items-end justify-center overflow-hidden"
+                >
+                </div>
+                <div
+                    class="bg-gradient-to-b from-white to-slate-100 rounded-[3rem] relative z-10 overflow-hidden shadow-2xl border border-white/50 aspect-[4/5] flex items-end justify-center"
+                >
+                    <img
+                        src="/doctor_rodriguez.png"
+                        alt="Dr. Raul P. Rodriguez"
+                        class="w-full h-full object-contain object-bottom transform scale-105"
+                    />
+                </div>
+
+                <!-- Floating Badge: Experience -->
+                <div
+                    class="absolute -bottom-6 -right-6 z-20 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 hidden md:block"
+                >
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="bg-primary/10 p-3 rounded-full text-primary"
+                        >
+                            <span class="material-icons-outlined text-3xl"
+                                >verified</span
+                            >
+                        </div>
+                        <div>
+                            <span
+                                class="block text-3xl font-display font-bold text-slate-900"
+                                >20+</span
+                            >
+                            <span
+                                class="text-xs text-slate-500 font-bold tracking-wider uppercase"
+                                >Years Experience</span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Side -->
+            <div class="order-1 lg:order-2">
+                <span
+                    class="text-primary font-bold tracking-widest uppercase text-sm mb-3 block"
+                    >Meet the Expert</span
+                >
+                <h2
+                    class="font-display text-4xl md:text-5xl text-slate-900 mb-6"
+                >
+                    Raul P. Rodriguez, <ShinyText class="text-primary"
+                        >M.D.</ShinyText
+                    >
+                </h2>
+
+                <div
+                    class="prose prose-slate text-slate-600 mb-8 leading-relaxed"
+                >
+                    <p class="mb-4">
+                        Dr. Rodriguez differentiates himself in the cosmetic
+                        arena through genuine surgical rigor and recognized
+                        leadership. He understands that restoring a youthful,
+                        natural look requires more than just tools—it requires
+                        the judgment that comes from decades of specialized
+                        experience.
+                    </p>
+                </div>
+
+                <!-- Key Distinctions -->
+                <div class="space-y-4 mb-8">
+                    <!-- 1. Gold Standard (Amber) -->
+                    <SpotlightCard spotlightColor="rgba(245, 158, 11, 0.1)">
+                        <div
+                            class="bg-amber-50 text-amber-600 p-2 rounded-lg shrink-0 flex items-center justify-center w-12 h-12"
+                        >
+                            <span class="material-icons-outlined">stars</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">
+                                Trained with American Academy of Cosmetic
+                                Surgery
+                            </h4>
+                            <p class="text-sm text-slate-600">
+                                The "Gold Standard" of safety. Rigorous
+                                residency and testing that sets real surgeons
+                                apart.
+                            </p>
+                        </div>
+                    </SpotlightCard>
+
+                    <!-- 2. Authority (Indigo) -->
+                    <SpotlightCard spotlightColor="rgba(79, 70, 229, 0.1)">
+                        <div
+                            class="bg-indigo-50 text-indigo-600 p-2 rounded-lg shrink-0 flex items-center justify-center w-12 h-12"
+                        >
+                            <span class="material-icons-outlined">gavel</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">
+                                Past President of Texas Cosmetic Surgery Society
+                            </h4>
+                            <p class="text-sm text-slate-600">
+                                Elected by his peers as a leader. Positioned as
+                                the "Surgeon's Surgeon" in Texas.
+                            </p>
+                        </div>
+                    </SpotlightCard>
+
+                    <!-- 4. Relevance (Dynamic) -->
+                    <SpotlightCard
+                        spotlightColor={societyCredential.spotlightColor}
+                    >
+                        <div
+                            class={`p-2 rounded-lg shrink-0 flex items-center justify-center w-12 h-12 ${societyCredential.colorCombined}`}
+                        >
+                            <span class="material-icons-outlined"
+                                >{societyCredential.icon}</span
+                            >
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">
+                                {societyCredential.title}
+                            </h4>
+                            <p class="text-sm text-slate-600">
+                                {societyCredential.desc}
+                            </p>
+                        </div>
+                    </SpotlightCard>
+                </div>
+
+                <div class="flex gap-4">
+                    <a
+                        href={`/consultation${specialty === "ChinLipo" ? "?treatment=ChinLipo" : ""}`}
+                        class="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary/80 transition-colors"
+                    >
+                        Book Consultation
+                        <span class="material-icons-outlined text-sm"
+                            >arrow_forward</span
+                        >
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

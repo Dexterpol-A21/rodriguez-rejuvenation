@@ -1,0 +1,100 @@
+---
+interface Props {
+    class?: string;
+    animation?: "fade-up" | "fade-in" | "zoom-in";
+    duration?: string; // e.g., "0.8s"
+    delay?: string; // e.g., "0.2s"
+    threshold?: number; // 0 to 1
+}
+
+const {
+    class: className = "",
+    animation = "fade-up",
+    duration = "0.8s",
+    delay = "0s",
+    threshold = 0.1,
+} = Astro.props;
+---
+
+<div
+    class:list={["scroll-reveal", animation, className]}
+    data-threshold={threshold}
+    style={`--reveal-duration: ${duration}; --reveal-delay: ${delay};`}
+>
+    <slot />
+</div>
+
+<script>
+    const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                // Optional: Stop observing once revealed
+                // observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.addEventListener("astro:page-load", () => {
+        setupObserver();
+    });
+
+    // Initial setup
+    setupObserver();
+
+    function setupObserver() {
+        const elements = document.querySelectorAll(".scroll-reveal");
+        elements.forEach((el) => {
+            // Check if specific threshold is set via data attribute
+            const customThreshold = el.getAttribute("data-threshold");
+            if (customThreshold) {
+                // If we needed dynamic thresholds, we'd need multiple observers.
+                // For simplicity, we stick to the main one or just add class.
+            }
+            observer.observe(el);
+        });
+    }
+</script>
+
+<style>
+    .scroll-reveal {
+        opacity: 0;
+        transition:
+            opacity var(--reveal-duration) ease-out,
+            transform var(--reveal-duration) ease-out;
+        transition-delay: var(--reveal-delay);
+        will-change: opacity, transform;
+    }
+
+    /* Fade Up (Default) */
+    .scroll-reveal.fade-up {
+        transform: translateY(30px);
+    }
+    .scroll-reveal.fade-up.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Fade In */
+    .scroll-reveal.fade-in {
+        /* strictly opacity */
+    }
+    .scroll-reveal.fade-in.is-visible {
+        opacity: 1;
+    }
+
+    /* Zoom In */
+    .scroll-reveal.zoom-in {
+        transform: scale(0.95);
+    }
+    .scroll-reveal.zoom-in.is-visible {
+        opacity: 1;
+        transform: scale(1);
+    }
+</style>

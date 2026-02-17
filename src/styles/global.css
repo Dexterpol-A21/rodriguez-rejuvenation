@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #3BAFB0;
+    --color-secondary: #4A6670;
+    --color-background-light: #FAFAFA;
+    /* Removed dark mode background color */
+
+    --font-display: "Playfair Display", serif;
+    --font-sans: "Inter", sans-serif;
+
+    --radius-large: 1rem;
+}
+
+/* Custom Utilities based on the HTML <style> block */
+@layer utilities {
+    .glass-effect {
+        @apply bg-white/85 backdrop-blur-md;
+    }
+
+    .hero-gradient {
+        background: linear-gradient(to right, rgba(250, 250, 250, 0.9) 30%, rgba(250, 250, 250, 0) 100%);
+    }
+
+    .safe-area-pb {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}

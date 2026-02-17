@@ -1,0 +1,46 @@
+---
+import "@fontsource/playfair-display";
+import "@fontsource/inter";
+import "../styles/global.css";
+
+import DesignCredits from "../components/DesignCredits.astro";
+
+interface Props {
+    title: string;
+    description?: string;
+    keywords?: string;
+}
+
+const { 
+    title, 
+    description = "Rodriguez Rejuvenation in Houston, TX offers advanced aesthetic treatments including ThermiVa vaginal rejuvenation and Chin Lipo for double chin removal. Dr. Rodriguez provides personalized care for your confidence and wellness.",
+    keywords = "Rodriguez Rejuvenation, Houston, Aesthetic Treatments, ThermiVa, Vaginal Rejuvenation, Chin Lipo, Double Chin Removal, Cosmetic Wellness"
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="description"
+            content={description}
+        />
+        <meta name="keywords" content={keywords} />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+        <!-- Material Icons -->
+        <link
+            href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+            rel="stylesheet"
+        />
+    </head>
+    <body
+        class="bg-background-light text-slate-800 transition-colors duration-300 antialiased"
+    >
+        <slot />
+        <DesignCredits />
+    </body>
+</html>

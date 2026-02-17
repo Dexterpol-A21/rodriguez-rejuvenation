@@ -1,0 +1,90 @@
+---
+import ShinyText from "./ShinyText.astro";
+
+interface Props {
+    treatment?: "ThermiVa" | "ChinLipo";
+}
+
+const { treatment = "ThermiVa" } = Astro.props;
+
+const faqs =
+    treatment === "ThermiVa"
+        ? [
+              {
+                  question: "Is the procedure painful?",
+                  answer: "Not at all. ThermiVa is designed to be comfortable and painless. Most patients describe the sensation as a warm massage. No anesthesia is required.",
+              },
+              {
+                  question: "How many sessions will I need?",
+                  answer: "While many patients feel results after the first session, a series of 3 treatments spaced about a month apart is recommended for optimal, long-lasting results.",
+              },
+              {
+                  question: "Is there any recovery time?",
+                  answer: "There is absolutely no downtime. You can return to your daily activities, including exercise and intimacy, immediately after your appointment.",
+              },
+              {
+                  question: "How long do results last?",
+                  answer: "Results vary by individual but typically last 9-12 months. A single maintenance treatment once a year is often recommended to sustain the benefits.",
+              },
+          ]
+        : [
+              {
+                  question: "Is the procedure painful?",
+                  answer: "Our Mini Lipo is performed using local anesthesia, so you are awake but comfortable throughout the procedure. It is a safe, expert-led process using advanced micro-cannula technology.",
+              },
+              {
+                  question: "Is there any downtime?",
+                  answer: "Downtime is minimal. The procedure is quick and convenient, taking about 45 minutes. Most patients can walk in and walk out, returning to their routine shortly after.",
+              },
+              {
+                  question: "Are the results permanent?",
+                  answer: "Yes. Once the fat is removed, it is gone for good. Unlike other treatments, there is no ongoing maintenance or repeated sessions required for the treated area.",
+              },
+              {
+                  question: "Will it look natural?",
+                  answer: "Absolutely. We don't just remove fat; we refine your jawline and restore youthful contours for natural-looking sculpting that enhances your profile.",
+              },
+          ];
+---
+
+<section class="py-24 bg-slate-50">
+    <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-3xl md:text-4xl text-slate-900 mb-4">
+                Frequently Asked <ShinyText class="text-primary"
+                    >Questions</ShinyText
+                >
+            </h2>
+            <p class="text-slate-600">
+                Common questions about your {treatment === "ChinLipo" ? "Mini Lipo" : "ThermiVa"} journey.
+            </p>
+        </div>
+
+        <div class="space-y-4">
+            {
+                faqs.map((faq) => (
+                    <details class="group bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                        <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                            <h3 class="font-bold text-slate-900 text-lg">
+                                {faq.question}
+                            </h3>
+                            <span class="material-icons-outlined text-slate-400 transform group-open:rotate-180 transition-transform duration-300">
+                                expand_more
+                            </span>
+                        </summary>
+                        <div class="px-6 pb-6 text-slate-600 leading-relaxed">
+                            {faq.answer}
+                        </div>
+                    </details>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Remove default triangle */
+    summary::-webkit-details-marker {
+        display: none;
+    }
+</style>

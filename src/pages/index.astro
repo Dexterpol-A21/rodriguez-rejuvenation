@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import IdentificationSection from "../components/IdentificationSection.astro";
+import TestimonialsSection from "../components/TestimonialsSection.astro";
+import AboutDrRodriguez from "../components/AboutDrRodriguez.astro";
+import WhatIsThermiva from "../components/WhatIsThermiva.astro";
+import FAQ from "../components/FAQ.astro";
+
+import Footer from "../components/Footer.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+---
+
+<Layout 
+    title="ThermiVa Houston | Non-Surgical Vaginal Rejuvenation | Dr. Rodriguez"
+    description="Restore confidence and comfort with ThermiVa in Houston. Non-surgical vaginal rejuvenation for tightness, dryness, and incontinence. Schedule a consultation with Dr. Rodriguez today."
+    keywords="ThermiVa Houston, Vaginal Rejuvenation, Non-surgical, urinary incontinence, vaginal tightness, Dr. Rodriguez, aesthetic treatments, feminine wellness"
+>
+    <Header />
+    <main>
+        <Hero />
+
+        <ScrollReveal animation="fade-up" duration="1s">
+            <IdentificationSection />
+        </ScrollReveal>
+
+        <ScrollReveal animation="fade-up" duration="1s" delay="0.1s">
+            <WhatIsThermiva />
+        </ScrollReveal>
+
+        <ScrollReveal animation="fade-up" duration="1s" delay="0.1s">
+            <TestimonialsSection />
+        </ScrollReveal>
+
+        <ScrollReveal animation="fade-up" duration="1s" delay="0.1s">
+            <AboutDrRodriguez specialty="ThermiVa" />
+        </ScrollReveal>
+
+        <ScrollReveal animation="fade-up" duration="1s">
+            <FAQ />
+        </ScrollReveal>
+    </main>
+    <Footer />
+</Layout>

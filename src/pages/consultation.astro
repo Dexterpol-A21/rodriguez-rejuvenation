@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+import ConsultationWizard from "../components/ConsultationWizard.astro";
+---
+
+<Layout 
+    title="Schedule Your Free Consultation | Rodriguez Rejuvenation Houston"
+    description="Book a confidential consultation with Dr. Rodriguez in Houston. Discuss ThermiVa or Chin Lipo treatments and get a personalized plan."
+    keywords="Consultation, Dr. Rodriguez, aesthetic treatments, Houston, appointment, ThermiVa, Chin Lipo"
+>
+    <Header />
+    <main
+        class="bg-slate-50 min-h-screen pt-32 pb-24 px-6 flex items-center justify-center"
+    >
+        <div class="w-full max-w-4xl">
+            <ScrollReveal animation="fade-up" duration="0.8s">
+                <div class="text-center mb-12">
+                    <span
+                        class="inline-block py-1 px-3 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest rounded-full mb-4"
+                        >Confidential Assessment</span
+                    >
+                    <h1
+                        class="font-display text-4xl md:text-5xl text-slate-900 mb-6"
+                    >
+                        Let's Create Your Plan
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-xl mx-auto">
+                        Answer a few simple questions to see if <span
+                            id="consultation-subject">ThermiVa</span
+                        > is right for you. It takes less than a minute.
+                    </p>
+                </div>
+
+                <ConsultationWizard />
+            </ScrollReveal>
+        </div>
+    </main>
+    <Footer />
+</Layout>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("treatment") === "ChinLipo") {
+        const subject = document.getElementById("consultation-subject");
+        if (subject) subject.textContent = "Mini Lipo";
+        document.title = "Chin Lipo Consultation | Rodriguez Rejuvenation";
+    }
+</script>
