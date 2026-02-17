@@ -3,8 +3,6 @@ import "@fontsource/playfair-display";
 import "@fontsource/inter";
 import "../styles/global.css";
 
-import DesignCredits from "../components/DesignCredits.astro";
-
 interface Props {
     title: string;
     description?: string;
@@ -41,6 +39,5 @@ const {
         class="bg-background-light text-slate-800 transition-colors duration-300 antialiased"
     >
         <slot />
-        <DesignCredits />
     </body>
 </html>
