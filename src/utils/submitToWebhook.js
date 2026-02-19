@@ -1,8 +1,9 @@
 export async function submitToWebhook(data) {
-    const WEBHOOK_URL = "https://n8n.slapandticket.xyz/webhook/fa1bea0b-d4ac-4ecc-821e-254d8970b081";
+    // Apuntamos a nuestra propia API interna (Astro en Cloudflare)
+    const API_URL = "/api/submit";
 
     try {
-        const response = await fetch(WEBHOOK_URL, {
+        const response = await fetch(API_URL, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -13,7 +14,7 @@ export async function submitToWebhook(data) {
         if (response.ok) {
             return { success: true };
         } else {
-            console.error("Webhook error:", response.statusText);
+            console.error("API error:", response.statusText);
             return { success: false, error: response.statusText };
         }
     } catch (error) {
