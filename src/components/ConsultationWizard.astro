@@ -346,7 +346,8 @@ const chinLipoContent = {
                     Congratulations!
                 </p>
                 <p class="text-slate-600">
-                    You're pre-registered for your rewards. Mention this at your first appointment.
+                    You're pre-registered for your rewards. Mention this at your
+                    first appointment.
                 </p>
             </div>
             <p class="text-slate-500">
@@ -362,10 +363,13 @@ const chinLipoContent = {
 </div>
 
 <script>
+    import { submitToWebhook } from "../utils/submitToWebhook.js";
+
     // URL Logic for Dynamic Content
     const urlParams = new URLSearchParams(window.location.search);
     const treatmentParam = urlParams.get("treatment");
 
+    // Dynamic Treatment content
     if (treatmentParam === "ChinLipo") {
         document
             .getElementById("thermiva-step1-header")
@@ -503,25 +507,44 @@ const chinLipoContent = {
     }
 
     // Form Submission
+
     if (wizardForm) {
-        wizardForm.addEventListener("submit", (e) => {
+        wizardForm.addEventListener("submit", async (e) => {
             e.preventDefault();
 
-            // Here you would typically send data to backend
-            console.log("Form submitted:", {
+            // Prepare Data
+            const data = {
                 ...state,
                 // @ts-ignore
                 phone: wizardForm.elements["phone"].value,
                 // @ts-ignore
                 email: wizardForm.elements["email"].value,
-            });
+                procedure:
+                    treatmentParam === "ChinLipo" ? "Chin Lipo" : "ThermiVa",
+            };
 
-            // Show Success
-            if (step3) step3.classList.add("hidden");
-            if (successScreen) successScreen.classList.remove("hidden");
-            // Hide progress bar on success
-            if (progressBar && progressBar.parentElement)
-                progressBar.parentElement.classList.add("hidden");
+            // UI Loading
+            const submitBtn = wizardForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = "Processing...";
+            submitBtn.disabled = true;
+
+            // Submit
+            const result = await submitToWebhook(data);
+
+            if (result.success) {
+                // Show Success
+                if (step3) step3.classList.add("hidden");
+                if (successScreen) successScreen.classList.remove("hidden");
+                // Hide progress bar on success
+                if (progressBar && progressBar.parentElement)
+                    progressBar.parentElement.classList.add("hidden");
+            } else {
+                console.error("Submission failed", result.error);
+                submitBtn.textContent = "System Busy. Try Again.";
+                submitBtn.disabled = false;
+                alert("We couldn't submit your form. Please try again.");
+            }
         });
     }
 </script>
