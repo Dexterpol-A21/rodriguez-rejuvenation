@@ -3,7 +3,14 @@ export const prerender = false; // Add this line to force server-side rendering
 
 export async function POST({ request }) {
     const data = await request.json();
-    const WEBHOOK_URL = "https://n8n.slapandticket.xyz/webhook/fa1bea0b-d4ac-4ecc-821e-254d8970b081";
+    const WEBHOOK_URL = import.meta.env.WEBHOOK_URL;
+
+    if (!WEBHOOK_URL) {
+        return new Response(JSON.stringify({ success: false, error: "WEBHOOK_URL no configurada" }), {
+            status: 500,
+            headers: { "Content-Type": "application/json" }
+        });
+    }
 
     try {
         const response = await fetch(WEBHOOK_URL, {
