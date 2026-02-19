@@ -10,7 +10,7 @@ import cloudflare from '@astrojs/cloudflare';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://rodriguezrejuvenation.com',
-  // output: 'server' <- Removed to allow Static default with opt-in SSR for API
+  output: 'hybrid',
 
 
   vite: {
