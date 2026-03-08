@@ -88,7 +88,9 @@ const { treatment } = Astro.props;
                 </p>
                 <div class="flex flex-col gap-3">
                     <a
-                        href={`/consultation${treatment === "ChinLipo" ? "?treatment=ChinLipo" : ""}`}
+                        href={treatment === "ChinLipo"
+                            ? "/consultation?treatment=ChinLipo"
+                            : "https://funnel.rodriguezrejuvenation.com/thermiva-alt"}
                         class="text-center bg-primary text-white py-2 px-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
                     >
                         Book Today!
